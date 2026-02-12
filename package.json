@@ -1,0 +1,193 @@
+{
+  "name": "vscode-logo-extension",
+  "displayName": "VSCode Project Checker",
+  "description": "Shows a project-specific logo in the Activity Bar based on workspace directory, with GitHub auth detection and git branch cleanup.",
+  "version": "0.0.4",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/TrentSteenholdt/vscode-project-extension.git"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        { "id": "logo-default", "title": "Project Checker", "icon": "resources/logos/default.svg" },
+        { "id": "logo-cortana-design", "title": "Cortana Design", "icon": "resources/logos/cortana-design.svg" },
+        { "id": "logo-insight", "title": "Insight", "icon": "resources/logos/insight.svg" },
+        { "id": "logo-makerx", "title": "MakerX", "icon": "resources/logos/makerx.svg" },
+        { "id": "logo-personal", "title": "Personal", "icon": "resources/logos/personal.svg" },
+        { "id": "logo-cogniti", "title": "Cogniti", "icon": "resources/logos/cogniti.svg" },
+        { "id": "logo-dwer", "title": "DWER", "icon": "resources/logos/dwer.svg" },
+        { "id": "logo-gm3", "title": "GM3", "icon": "resources/logos/gm3.svg" },
+        { "id": "logo-icwa", "title": "ICWA", "icon": "resources/logos/icwa.svg" },
+        { "id": "logo-nopsema", "title": "NOPSEMA", "icon": "resources/logos/nopsema.svg" },
+        { "id": "logo-ocio", "title": "OCIO", "icon": "resources/logos/ocio.svg" },
+        { "id": "logo-synergy", "title": "Synergy", "icon": "resources/logos/synergy.svg" },
+        { "id": "logo-unisc", "title": "UniSC", "icon": "resources/logos/unisc.svg" },
+        { "id": "logo-wollongong", "title": "Wollongong", "icon": "resources/logos/wollongong.svg" }
+      ]
+    },
+    "views": {
+      "logo-default": [{
+        "type": "webview", "id": "logoExtension.view.default", "name": "Project Checker",
+        "when": "!logoExtension.activeLogo || logoExtension.activeLogo == 'default'"
+      }],
+      "logo-cortana-design": [{
+        "type": "webview", "id": "logoExtension.view.cortana-design", "name": "Project Checker",
+        "when": "logoExtension.activeLogo == 'cortana-design'"
+      }],
+      "logo-insight": [{
+        "type": "webview", "id": "logoExtension.view.insight", "name": "Project Checker",
+        "when": "logoExtension.activeLogo == 'insight'"
+      }],
+      "logo-makerx": [{
+        "type": "webview", "id": "logoExtension.view.makerx", "name": "Project Checker",
+        "when": "logoExtension.activeLogo == 'makerx'"
+      }],
+      "logo-personal": [{
+        "type": "webview", "id": "logoExtension.view.personal", "name": "Project Checker",
+        "when": "logoExtension.activeLogo == 'personal'"
+      }],
+      "logo-cogniti": [{
+        "type": "webview", "id": "logoExtension.view.cogniti", "name": "Project Checker",
+        "when": "logoExtension.activeLogo == 'cogniti'"
+      }],
+      "logo-dwer": [{
+        "type": "webview", "id": "logoExtension.view.dwer", "name": "Project Checker",
+        "when": "logoExtension.activeLogo == 'dwer'"
+      }],
+      "logo-gm3": [{
+        "type": "webview", "id": "logoExtension.view.gm3", "name": "Project Checker",
+        "when": "logoExtension.activeLogo == 'gm3'"
+      }],
+      "logo-icwa": [{
+        "type": "webview", "id": "logoExtension.view.icwa", "name": "Project Checker",
+        "when": "logoExtension.activeLogo == 'icwa'"
+      }],
+      "logo-nopsema": [{
+        "type": "webview", "id": "logoExtension.view.nopsema", "name": "Project Checker",
+        "when": "logoExtension.activeLogo == 'nopsema'"
+      }],
+      "logo-ocio": [{
+        "type": "webview", "id": "logoExtension.view.ocio", "name": "Project Checker",
+        "when": "logoExtension.activeLogo == 'ocio'"
+      }],
+      "logo-synergy": [{
+        "type": "webview", "id": "logoExtension.view.synergy", "name": "Project Checker",
+        "when": "logoExtension.activeLogo == 'synergy'"
+      }],
+      "logo-unisc": [{
+        "type": "webview", "id": "logoExtension.view.unisc", "name": "Project Checker",
+        "when": "logoExtension.activeLogo == 'unisc'"
+      }],
+      "logo-wollongong": [{
+        "type": "webview", "id": "logoExtension.view.wollongong", "name": "Project Checker",
+        "when": "logoExtension.activeLogo == 'wollongong'"
+      }]
+    },
+    "configuration": {
+      "title": "VSCode Project Checker",
+      "properties": {
+        "logoExtension.mappings": {
+          "type": "array",
+          "default": [],
+          "description": "Maps directory patterns to logos and GitHub accounts.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "pattern": {
+                "type": "string",
+                "description": "Glob pattern to match against workspace folder path"
+              },
+              "logoId": {
+                "type": "string",
+                "enum": [
+                  "default",
+                  "cortana-design",
+                  "insight",
+                  "makerx",
+                  "personal",
+                  "cogniti",
+                  "dwer",
+                  "gm3",
+                  "icwa",
+                  "nopsema",
+                  "ocio",
+                  "synergy",
+                  "unisc",
+                  "wollongong"
+                ],
+                "description": "Logo to show in the Activity Bar"
+              },
+              "label": {
+                "type": "string",
+                "description": "Optional label shown in the sidebar panel"
+              },
+              "ghUser": {
+                "type": "string",
+                "description": "Expected GitHub CLI user. If set, warns when gh auth doesn't match."
+              }
+            },
+            "required": [
+              "pattern",
+              "logoId"
+            ]
+          }
+        },
+        "logoExtension.customCommands": {
+          "type": "array",
+          "default": [],
+          "description": "Custom shell commands to show as buttons in the panel.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string",
+                "description": "Button label"
+              },
+              "command": {
+                "type": "string",
+                "description": "Shell command to execute"
+              },
+              "icon": {
+                "type": "string",
+                "description": "Optional emoji icon"
+              },
+              "dangerous": {
+                "type": "boolean",
+                "default": false,
+                "description": "If true, shows as danger button (red)"
+              }
+            },
+            "required": [
+              "label",
+              "command"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.3.0"
+  },
+  "dependencies": {
+    "minimatch": "^9.0.0"
+  }
+}
