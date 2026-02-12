@@ -1,6 +1,6 @@
 # VSCode Project Checker
 
-Shows a project-specific logo in the Activity Bar based on your workspace directory, with GitHub auth detection and git branch cleanup.
+Shows a project-specific logo in the Activity Bar based on your workspace directory, with GitHub auth detection and custom command options.
 
 ![Extension Screenshot](image.png)
 
